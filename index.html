@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="description" content="تطبيق تتبع العادات الشخصي - ابنِ عادات قوية كل يوم">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <title>Grit - متتبع العادات</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <h1 id="page-title">اليوم</h1>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="switchView('stats')" title="الإحصائيات">📊</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Today View -->
+      <div id="view-today" class="view active">
+        <div class="date-nav">
+          <span class="date-label" id="current-date-label">اليوم</span>
+          <span class="streak-badge">🔥 <span id="total-streak">0</span> يوم</span>
+        </div>
+
+        <div class="week-strip" id="week-strip"></div>
+
+        <div class="habits-list" id="habits-list">
+          <!-- Habits will be rendered here -->
+        </div>
+      </div>
+
+      <!-- Stats View -->
+      <div id="view-stats" class="view">
+        <div id="stats-content"></div>
+      </div>
+
+      <!-- Manage Habits View -->
+      <div id="view-habits" class="view">
+        <div id="manage-habits"></div>
+      </div>
+    </main>
+
+    <!-- Floating Action Button -->
+    <button class="fab" onclick="openAddHabit()" title="إضافة عادة">+</button>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-view="today" onclick="switchView('today')">
+        <span class="nav-icon">🏠</span>
+        <span>اليوم</span>
+      </button>
+      <button class="nav-item" data-view="stats" onclick="switchView('stats')">
+        <span class="nav-icon">📈</span>
+        <span>إحصائيات</span>
+      </button>
+      <button class="nav-item" data-view="habits" onclick="switchView('habits')">
+        <span class="nav-icon">⚙️</span>
+        <span>العادات</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Add / Edit Habit Modal -->
+  <div class="modal-overlay" id="habit-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">عادة جديدة</h2>
+        <button class="icon-btn" onclick="closeModal()">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>اسم العادة</label>
+        <input type="text" id="habit-name" placeholder="مثال: اشرب الماء" maxlength="40">
+      </div>
+
+      <div class="form-group">
+        <label>الهدف (اختياري)</label>
+        <input type="text" id="habit-goal" placeholder="مثال: 2 لتر أو 10 دقائق" maxlength="30">
+      </div>
+
+      <div class="form-group">
+        <label>اللون</label>
+        <div class="color-picker" id="color-picker"></div>
+      </div>
+
+      <div class="form-group">
+        <label>الأيقونة</label>
+        <div class="icon-picker" id="icon-picker"></div>
+      </div>
+
+      <button class="btn btn-primary" onclick="saveHabitForm()">حفظ</button>
+      <button class="btn btn-danger" id="delete-btn" style="display:none" onclick="deleteCurrentHabit()">حذف العادة</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
